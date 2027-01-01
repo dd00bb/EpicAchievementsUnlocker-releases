@@ -8,10 +8,10 @@ English | **[中文](README.zh.md)**
 > This software only supports genuine Epic / games using the Epic achievements system. Please support game developers.
 
 **Notes:**
-- Run the unlocker as **Administrator**, otherwise the two "Unlock Achievements" buttons won't work.
-- When selecting the game executable and `EOSSDK-Win64-Shipping.dll`, the game **must be closed**.
+- Run the unlocker as **Administrator**.
+- When selecting the game executable, the game **must be closed**.
 - After replacement, **launch the game manually from Epic** — this tool will not launch it for you.
-- If you pick the wrong DLL, close the unlocker and start over.
+- If you pick the wrong EXE, close the unlocker and start over.
 - Always close the game first, then close the unlocker.
 
 ---
@@ -28,8 +28,8 @@ This tool unlocks achievements in Epic platform games that **have met their unlo
 |------|-------------|
 | Operating System | Windows 10 / 11 (64-bit) |
 | Game Platform | Epic Games Store, or games using Epic Online Services |
-| Privileges | Recommended to run this tool as **Administrator** (required for the unlock buttons) |
-| Antivirus Software | If flagged, add the tool to your whitelist (modifying DLLs is a sensitive operation — false positives are normal) |
+| Privileges | Must run this tool as **Administrator** (required for the unlock buttons) |
+| Antivirus Software | If flagged, add the tool to your whitelist (false positives are normal) |
 
 ---
 
@@ -59,7 +59,7 @@ It is usually located in the **`Binaries\Win64\`** folder under the game directo
 
 ### ❌ Do NOT select these
 
-- `启动游戏.exe`, `启动器.exe`, `Launcher.exe` (these are just launchers)
+- `start_game.exe`, `start.exe`, `Launcher.exe` (these are just launchers)
 - `UnityCrashHandler64.exe`, `CrashReportClient.exe` (crash reporters)
 - Any EXE with `Editor`, `Pak`, `Installer`, or `Unreal` in its name
 
@@ -88,7 +88,9 @@ E:\Games\MyGame\          ← Game root directory
 
 ### Non-UE games (e.g., Unity games)
 
-Select the main EXE in the game's root directory that has the same name as the game. The prerequisite is that the game uses Epic Online Services (i.e., you can find `EOSSDK-Win64-Shipping.dll` in the directory), otherwise this tool will not work.
+Select the main EXE in the game's root directory that has the same name as the game. The prerequisite is that the game uses Epic Online Services, otherwise this tool will not work.
+
+EA games or multiplayer online games use their own online services, not applicable.
 
 ---
 
@@ -97,7 +99,7 @@ Select the main EXE in the game's root directory that has the same name as the g
 ### Selecting achievements
 
 - Click the checkboxes to select the achievements you want; hover over an achievement to view its description.
-- The **Select All / Deselect All / Invert** buttons allow one-click operations.
+- The **Filter Unlocked / Select All / Deselect All / Invert** buttons allow one-click operations.
 
 ### Unlocking achievements (operate while the game is running)
 
@@ -111,10 +113,8 @@ Select the main EXE in the game's root directory that has the same name as the g
 ## 5. Frequently Asked Questions (FAQ)
 
 **Q1: The achievement list never appears?**
-- Confirm that the game EXE you selected is `GameName-Win64-Shipping.exe` (see Section 3);
-- Confirm that EOSSDK was replaced successfully under `Binaries\Win64\`;
+- Confirm that the unreal engine game EXE you selected is `GameName-Win64-Shipping.exe` (see Section 3);
 - Confirm that the game actually uses Epic Online Services.
-- Note: for some games, the unlocker may not display the achievement list, but "Unlock All Achievements" still works.
 
 **Q2: Nothing happens after clicking Unlock?**
 - Make sure the game is running and not frozen;
